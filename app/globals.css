@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f3ee;
-  --foreground: #111111;
-  --sand: #f6f3ee;
-  --ink: #111111;
-  --accent: #ff6b4a;
-  --accent-2: #6c63ff;
-  --accent-3: #2dd4bf;
-  --accent-soft: #fff0eb;
-  --card: #fff7f2;
-  --card-strong: #fff1e6;
-  --border-strong: rgba(17, 17, 17, 0.2);
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --sand: #0a0a0a;
+  --ink: #ededed;
+  --accent: #ff7a59;
+  --accent-2: #8b7bff;
+  --accent-3: #5eead4;
+  --accent-soft: #1a1412;
+  --card: #121212;
+  --card-strong: #1a1a1a;
+  --border-strong: rgba(237, 237, 237, 0.2);
 }
 
 @theme inline {
@@ -29,20 +29,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --sand: #0a0a0a;
-    --ink: #ededed;
-    --accent: #ff7a59;
-    --accent-2: #8b7bff;
-    --accent-3: #5eead4;
-    --accent-soft: #1a1412;
-    --card: #121212;
-    --card-strong: #1a1a1a;
-    --border-strong: rgba(237, 237, 237, 0.2);
-  }
+/* Light mode */
+html:not(.dark) {
+  --background: #f6f3ee;
+  --foreground: #111111;
+  --sand: #f6f3ee;
+  --ink: #111111;
+  --accent: #ff6b4a;
+  --accent-2: #6c63ff;
+  --accent-3: #2dd4bf;
+  --accent-soft: #fff0eb;
+  --card: #fff7f2;
+  --card-strong: #fff1e6;
+  --border-strong: rgba(17, 17, 17, 0.2);
 }
 
 body {
@@ -55,11 +54,12 @@ body {
     radial-gradient(circle at 80% 10%, rgba(108, 99, 255, 0.15), transparent 40%),
     radial-gradient(circle at 75% 85%, rgba(45, 212, 191, 0.2), transparent 45%);
   background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-  background: #111111;
-  color: #f6f3ee;
+  background: var(--foreground);
+  color: var(--background);
 }
 
 .shadow-soft {
