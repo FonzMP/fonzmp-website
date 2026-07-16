@@ -1,3 +1,5 @@
+import ThemeToggle from "./theme-toggle";
+
 export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-sand/70 backdrop-blur">
@@ -23,13 +25,16 @@ export default function Header() {
             Contact
           </a>
         </nav>
-        <a
-          className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70 transition hover:text-accent"
-          href="https://fonzmp.com"
-          rel="noreferrer"
-        >
-          fonzmp.com
-        </a>
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+          <a
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70 transition hover:text-accent"
+            href="https://fonzmp.com"
+            rel="noreferrer"
+          >
+            fonzmp.com
+          </a>
+        </div>
       </div>
     </header>
   )
